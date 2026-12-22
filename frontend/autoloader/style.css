@@ -410,7 +410,7 @@ html, body {
   position: relative !important;
   z-index: 1;
   background-color: #080808 !important;
-  background-image: url("./mester_dasteh.jpg") !important;
+  background-image: url("./mester_dasteh_small.jpg") !important;
   background-repeat: no-repeat !important;
   background-position: center center !important;
   background-size: contain !important;
