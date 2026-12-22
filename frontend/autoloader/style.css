@@ -385,15 +385,20 @@ html, body {
 
 html, body {
   width: 100%;
-  height: 100%;
-  overflow: hidden;
+  min-height: 100%;
+  height: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
   background: #080808 !important;
 }
 
 #loader {
   position: relative !important;
   isolation: isolate;
-  overflow: hidden !important;
+  overflow: visible !important;
+  height: auto !important;
+  min-height: 100vh;
+  padding-bottom: 20px;
   background: #080808 !important;
   background-image: none !important;
 }
@@ -410,7 +415,7 @@ html, body {
   position: relative !important;
   z-index: 1;
   background-color: #080808 !important;
-  background-image: url("./mester_dasteh.png") !important;
+  background-image: url("./mester_dasteh.jpg") !important;
   background-repeat: no-repeat !important;
   background-position: center center !important;
   background-size: contain !important;

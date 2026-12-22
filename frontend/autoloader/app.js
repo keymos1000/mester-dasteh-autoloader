@@ -108,3 +108,68 @@
   });
   observer.observe(output, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class'] });
 }());
+
+/* Mester Dasteh - visual file manager panel */
+(function () {
+  'use strict';
+
+  if (document.getElementById('mesterFilePanel')) return;
+
+  var files = [
+    'kstuff-ng_v1.04.elf',
+    'ps5-web-file-manager_v1.16.elf',
+    'nanoDNS_0.4.elf',
+    'ShadowMountPlus_1.7beta12.elf',
+    'elfldr_v0.28.elf',
+    'ProsperoMgr.elf'
+  ];
+
+  var optionalFiles = [
+    'Lapy-JB-Daemon_v1.2.elf',
+    'RushTeam-patch luncher 4.elf',
+    'kstuff-lite_v1.11.elf',
+    'onionHEN_v1.0.0-beta4.elf'
+  ];
+
+  var panel = document.createElement('section');
+  panel.id = 'mesterFilePanel';
+  panel.innerHTML =
+    '<h2>مدیریت فایل‌ها | مستر دسته</h2>' +
+    '<p>فهرست فایل‌های موجود</p>' +
+    '<div id="mesterMainFiles"></div>' +
+    '<button type="button" id="mesterOptionalToggle">نمایش فایل‌های اختیاری</button>' +
+    '<div id="mesterOptionalFiles" hidden></div>';
+
+  var style = document.createElement('style');
+  style.textContent =
+    '#mesterFilePanel{width:82%;max-width:1220px;margin:24px auto 120px;padding:14px;box-sizing:border-box;background:#101010;border:1px solid #e50914;border-radius:12px;color:#eee;text-align:right;font-family:Arial,sans-serif;direction:rtl}' +
+    '#mesterFilePanel h2{margin:0 0 8px;color:#ff3038;font-size:1.1rem}' +
+    '#mesterFilePanel p{color:#aaa;font-size:.85rem}' +
+    '#mesterFilePanel .mester-file{padding:9px;margin:6px 0;background:#1a1a1a;border-right:3px solid #e50914;border-radius:5px;font-size:.85rem;overflow-wrap:anywhere}' +
+    '#mesterOptionalToggle{margin-top:12px;padding:10px 14px;background:#e50914;color:white;border:0;border-radius:6px;font-size:.9rem}' +
+    '#mesterOptionalFiles{margin-top:8px}' +
+    '@media(max-width:600px){#mesterFilePanel{width:92%;margin-bottom:100px}}';
+
+  function addRows(target, names) {
+    names.forEach(function (name) {
+      var row = document.createElement('div');
+      row.className = 'mester-file';
+      row.textContent = name;
+      target.appendChild(row);
+    });
+  }
+
+  addRows(panel.querySelector('#mesterMainFiles'), files);
+  addRows(panel.querySelector('#mesterOptionalFiles'), optionalFiles);
+
+  panel.querySelector('#mesterOptionalToggle').addEventListener('click', function () {
+    var optional = panel.querySelector('#mesterOptionalFiles');
+    optional.hidden = !optional.hidden;
+    this.textContent = optional.hidden
+      ? 'نمایش فایل‌های اختیاری'
+      : 'بستن فایل‌های اختیاری';
+  });
+
+  document.head.appendChild(style);
+  document.body.appendChild(panel);
+}());
