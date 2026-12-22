@@ -14,6 +14,11 @@
   }
 
   var loader = element('main', 'loader', document.body);
+  var brand = element('header', 'brandHeader', loader);
+  element('div', 'brandMark', brand, 'م');
+  var brandText = element('div', 'brandText', brand);
+  element('div', 'brandName', brandText, 'مستر دسته');
+  element('div', 'brandSubtitle', brandText, 'سامانه اجرای Payload پلی‌استیشن ۵');
   var wrapper = element('div', 'logWrapper', loader);
   wrapper.appendChild(output);
   var progress = element('div', 'progressContainer', loader);
@@ -23,17 +28,12 @@
   var bar = element('div', 'progressBar', progress);
   var label = element('div', 'progressLabel', progress);
   var config = window.WKAL_PAGE || {};
-  if (config.version) {
-    document.title = 'WebKit Autoloader v' + config.version + ' by PLK' +
-      (config.buildTime ? ' (built ' + config.buildTime + ')' : '');
-  }
+  var displayVersion = '1.2.1';
+  document.title = 'مستر دسته | نسخه ' + displayVersion;
   var footer = element('div', 'footer', document.body);
-  element('div', 'buildInfo', footer, 'WebKit Autoloader' +
-    (config.version ? ' v' + config.version : '') + ' by PLK' +
-    (config.buildTime ? ' (built ' + config.buildTime + ')' : ''));
-  var source = element('div', 'sourceInfo', footer, 'This project is free and open source: ');
-  var link = element('a', 'sourceLink', source, 'github.com/itsPLK/ps5-webkit-autoloader');
-  link.href = 'https://github.com/itsPLK/ps5-webkit-autoloader';
+  element('div', 'buildInfo', footer, 'مستر دسته | نسخه ' + displayVersion);
+  element('div', 'sourceInfo', footer, 'ساخت و توسعه: مستر دسته');
+  element('div', 'sourceInfo', footer, 'طراحی و ساخت توسط کیارش مسلم (09154744644)');
 
   var percent = 0;
   var finished = false;
@@ -46,7 +46,7 @@
     progress.setAttribute('aria-valuetext', message);
     progress.setAttribute('data-state', state || 'running');
   }
-  update(0, 'Starting WebKit exploit...');
+  update(0, 'در حال شروع WebKit...');
 
   function readLine(line) {
     var text = line.textContent || '';
@@ -54,37 +54,37 @@
     var summary = /queue finished: \d+\/\d+ completed, (\d+) failed/.exec(text);
     if (summary) {
       finished = true;
-      if (Number(summary[1]) !== 0) update(percent, 'Autoload failed. See the log above.', 'error');
-      else update(100, sent ? 'Autoload finished.' : 'Payloads finished.', 'done');
+      if (Number(summary[1]) !== 0) update(percent, 'بارگذاری ناموفق بود؛ گزارش را بررسی کنید.', 'error');
+      else update(100, sent ? 'بارگذاری با موفقیت تمام شد.' : 'اجرای Payloadها تمام شد.', 'done');
       return;
     }
     if (/queue stopped:/.test(text)) {
       finished = true;
-      if (error) update(percent, 'Stopped. See the log above.', 'error');
+      if (error) update(percent, 'عملیات متوقف شد؛ گزارش را بررسی کنید.', 'error');
       else if (/ELF loader is already accepting connections/.test(text))
-        update(100, 'ELF loader already running. Nothing to do.', 'done');
-      else update(percent, 'Stopped. See the log above.', 'stopped');
+        update(100, 'لودر ELF از قبل فعال است.', 'done');
+      else update(percent, 'عملیات متوقف شد؛ گزارش را بررسی کنید.', 'stopped');
       return;
     }
     if (error) {
-      update(percent, 'An error occurred. See the log above.', 'error');
+      update(percent, 'خطایی رخ داد؛ گزارش را بررسی کنید.', 'error');
       return;
     }
     if (finished) return;
     if (/Autoload: sent \d+ bytes/.test(text)) {
       sent = true;
-      update(98, 'Finishing autoload...');
-    } else if (/Staging and sending|Autoload: staging/i.test(text)) update(95, 'Loading autoload payload...');
-    else if (/Wobkot Relapse completed|Created bin thread|kernel exploit complete, we are root/i.test(text)) update(90, 'ELF loader ready...');
-    else if (/Achieved jailbreak|ps9_stage4.*PASS/i.test(text)) update(80, 'Privileges ready...');
-    else if (/Achieved (?:unrestricted kernel RW|kernel ARW)|ps8_stage3.*PASS/i.test(text)) update(65, 'Kernel read/write ready...');
-    else if (/Wobkot Relapse|===RELAPSE===|kernel exploit starting/i.test(text)) update(40, 'Starting kernel exploit...');
-    else if (/Wobkot userland ready|Achieved ROP/i.test(text)) update(30, 'WebKit ready...');
-    else if (/Achieved ARW/i.test(text)) update(20, 'Preparing WebKit...');
-    else if (/Starting Wobkot userland/i.test(text)) update(10, 'Starting WebKit exploit...');
+      update(98, 'در حال پایان بارگذاری...');
+    } else if (/Staging and sending|Autoload: staging/i.test(text)) update(95, 'در حال بارگذاری Payload...');
+    else if (/Wobkot Relapse completed|Created bin thread|kernel exploit complete, we are root/i.test(text)) update(90, 'لودر ELF آماده است...');
+    else if (/Achieved jailbreak|ps9_stage4.*PASS/i.test(text)) update(80, 'دسترسی‌های لازم آماده شد...');
+    else if (/Achieved (?:unrestricted kernel RW|kernel ARW)|ps8_stage3.*PASS/i.test(text)) update(65, 'دسترسی خواندن و نوشتن Kernel آماده شد...');
+    else if (/Wobkot Relapse|===RELAPSE===|kernel exploit starting/i.test(text)) update(40, 'در حال اجرای Exploit کرنل...');
+    else if (/Wobkot userland ready|Achieved ROP/i.test(text)) update(30, 'WebKit آماده است...');
+    else if (/Achieved ARW/i.test(text)) update(20, 'در حال آماده‌سازی WebKit...');
+    else if (/Starting Wobkot userland/i.test(text)) update(10, 'در حال شروع WebKit...');
     else {
       var stage = /\bSTAGE\s*([0-5])\b/i.exec(text);
-      if (stage) update(40 + Number(stage[1]) * 10, 'Running kernel exploit...');
+      if (stage) update(40 + Number(stage[1]) * 10, 'در حال اجرای Exploit کرنل...');
     }
   }
 

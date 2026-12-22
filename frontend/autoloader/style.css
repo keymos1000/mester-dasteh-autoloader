@@ -231,3 +231,195 @@ body {
   font-weight: 600;
   letter-spacing: 0.3px;
 }
+
+
+/* Mester Dasteh - presentation layer */
+html, body {
+  direction: rtl;
+  background: #080808 !important;
+  color: #f5f5f5;
+  font-family: Tahoma, Arial, sans-serif;
+}
+#loader {
+  background: #080808;
+}
+#brandHeader {
+  width: 92%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 22px auto 16px;
+  direction: rtl;
+  text-align: right;
+}
+#brandMark {
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #e50914;
+  border-radius: 14px;
+  color: #fff;
+  background: #171717;
+  font-size: 32px;
+  font-weight: 900;
+  box-shadow: 0 0 18px rgba(229, 9, 20, .25);
+}
+#brandText { display: flex; flex-direction: column; gap: 5px; }
+#brandName {
+  color: #fff;
+  font-size: 25px;
+  font-weight: 900;
+}
+#brandSubtitle {
+  color: #aaa;
+  font-size: 12px;
+}
+#logWrapper {
+  direction: ltr;
+  text-align: left;
+  background: #101010 !important;
+  border: 1px solid #333 !important;
+  border-top: 2px solid #e50914 !important;
+  border-radius: 10px;
+}
+#progressContainer {
+  direction: rtl;
+}
+#progressBar {
+  background: #e50914 !important;
+}
+#progressLabel {
+  direction: rtl;
+  color: #eee;
+  text-align: center;
+}
+#footer {
+  direction: rtl;
+  text-align: center;
+  color: #888;
+}
+#footer a { color: #e50914; }
+#hud {
+  direction: rtl;
+  right: auto;
+  left: 18px;
+  background: rgba(15, 15, 15, .94);
+  border-color: #333;
+}
+#hud-fw { color: #e50914; }
+@media (max-width: 600px) {
+  #brandHeader { margin-top: 18px; }
+  #brandMark { width: 48px; height: 48px; font-size: 27px; }
+  #brandName { font-size: 21px; }
+  #brandSubtitle { font-size: 10px; }
+}
+
+/* Mester Dasteh - layout fix */
+#loader {
+  height: 100%;
+  min-height: 0;
+  justify-content: flex-start;
+  padding: 10px 0 76px;
+}
+
+#brandHeader {
+  flex: 0 0 auto;
+  margin: 12px auto 14px;
+}
+
+#logWrapper {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 120px;
+  max-height: none;
+  width: 82%;
+  overflow-y: auto;
+}
+
+#progressContainer {
+  flex: 0 0 3rem;
+  margin: 14px auto 0;
+  width: 82%;
+}
+
+#footer {
+  position: fixed;
+  bottom: 8px;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  width: 92%;
+  z-index: 20;
+  padding: 4px 8px;
+  background: #080808;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  #loader {
+    padding-bottom: 82px;
+  }
+
+  #brandHeader {
+    margin: 10px auto 12px;
+  }
+
+  #logWrapper {
+    width: 92%;
+    min-height: 100px;
+    font-size: 0.85rem;
+  }
+
+  #progressContainer {
+    width: 92%;
+    margin-top: 12px;
+  }
+}
+
+
+
+/* Mester Dasteh - isolated image layout */
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #080808 !important;
+}
+
+#loader {
+  position: relative !important;
+  isolation: isolate;
+  overflow: hidden !important;
+  background: #080808 !important;
+  background-image: none !important;
+}
+
+
+#brandHeader,
+#logWrapper,
+#progressContainer {
+  position: relative;
+  z-index: 1;
+}
+
+#logWrapper {
+  position: relative !important;
+  z-index: 1;
+  background-color: #080808 !important;
+  background-image: url("./mester_dasteh.png") !important;
+  background-repeat: no-repeat !important;
+  background-position: center center !important;
+  background-size: contain !important;
+  border: 1px solid #e50914 !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+}
+
+#logWrapper #console {
+  display: none !important;
+  background: transparent !important;
+}
