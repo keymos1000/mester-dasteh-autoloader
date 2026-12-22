@@ -38,31 +38,29 @@ BG_GRADIENT = """    <radialGradient id="wkalBg" cx="50%" cy="50%" r="75%">
 
 
 def build_wrapper_svg(master_src):
-    """Master SVG re-wrapped with a dark background and ~10% padding."""
-    defs = re.search(r"<defs>(.*?)</defs>", master_src, re.S)
-    art = re.search(r"</defs>(.*?)</svg>", master_src, re.S)
-    if not defs or not art:
-        sys.exit("Error: could not parse master icon.svg (defs/art not found).")
+    import xml.etree.ElementTree as ET
+    try:
+        root = ET.fromstring(master_src)
+    except ET.ParseError as e:
+        sys.exit(f"Invalid SVG: {e}")
+
+    viewbox = root.get("viewBox")
+    if not viewbox:
+        width = root.get("width", "512").replace("px", "")
+        height = root.get("height", "512").replace("px", "")
+        viewbox = f"0 0 {width} {height}"
+
+    art = "".join(ET.tostring(child, encoding="unicode") for child in list(root))
+
     return (
-        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<?xml version="1.0" encoding="UTF-8"?>'
         '<svg xmlns="http://www.w3.org/2000/svg" '
-        'xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 {vb} {vb}">\n'
-        "  <defs>\n"
-        "{bg}\n"
-        "{defs}\n"
-        "  </defs>\n"
-        '  <rect width="{vb}" height="{vb}" fill="url(#wkalBg)"/>\n'
-        '  <g transform="translate({t} {t}) scale({s})">\n'
-        "{art}\n"
-        "  </g>\n"
-        "</svg>\n"
-    ).format(
-        vb=VIEWBOX,
-        bg=BG_GRADIENT,
-        defs=defs.group(1).strip(),
-        art=art.group(1).strip(),
-        t=round(TRANSLATE, 3),
-        s=round(SCALE, 6),
+        'xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1024 1024">'
+        '<defs>' + BG_GRADIENT + '</defs>'
+        '<rect width="1024" height="1024" fill="url(#wkalBg)"/>'
+        '<svg x="102.4" y="102.4" width="819.2" height="819.2" '
+        'viewBox="' + viewbox + '" preserveAspectRatio="xMidYMid meet">'
+        + art + '</svg></svg>'
     )
 
 
