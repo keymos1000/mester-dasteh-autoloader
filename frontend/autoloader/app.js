@@ -34,9 +34,6 @@
   contactLabel.className = 'brandSectionLabel';
 
   element('div', 'brandPhone', brandText, '09157604158');
-  element('div', 'brandCredit', brandText, 'طراحی و توسعه: کیارش مسلم');
-  element('div', 'brandDesignerPhone', brandText, '09154744644');
-  element('div', 'brandVersion', brandText, 'نسخه 1.2.1');
 
   wrapper.appendChild(output);
   var progress = element('div', 'progressContainer', loader);

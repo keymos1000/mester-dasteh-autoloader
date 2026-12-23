@@ -556,3 +556,81 @@ html, body {
     font-size: 11px;
   }
 }
+
+/* Mester Dasteh - large readable typography */
+#brandName { font-size: 40px; font-weight: 900; }
+#brandEnglish { font-size: 21px; font-weight: 900; letter-spacing: 4px; }
+#brandSubtitle { font-size: 17px; font-weight: 700; }
+.brandSectionLabel { font-size: 15px; font-weight: 800; letter-spacing: 1px; }
+#brandInstagram { font-size: 22px; font-weight: 900; }
+#brandPhone { font-size: 25px; font-weight: 900; }
+
+/* Small credits from Kiarash onward */
+#brandCredit { font-size: 10px; font-weight: 500; }
+#brandDesignerPhone { font-size: 10px; font-weight: 500; }
+#brandVersion { font-size: 9px; font-weight: 600; }
+
+@media (max-width: 600px) {
+  #brandName { font-size: 34px; }
+  #brandEnglish { font-size: 18px; }
+  #brandSubtitle { font-size: 14px; }
+  .brandSectionLabel { font-size: 13px; }
+  #brandInstagram { font-size: 19px; }
+  #brandPhone { font-size: 22px; }
+}
+
+/* Mester Dasteh - full panel typography */
+#logWrapper {
+  justify-content: center;
+  padding: 28px 18px;
+}
+
+#brandHeader,
+#brandText {
+  width: 100%;
+}
+
+#brandName {
+  font-size: 58px;
+  font-weight: 900;
+  margin-bottom: 18px;
+}
+
+#brandEnglish {
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 5px;
+  margin-bottom: 18px;
+}
+
+#brandSubtitle {
+  font-size: 23px;
+  font-weight: 800;
+  margin-bottom: 35px;
+}
+
+.brandSectionLabel {
+  font-size: 20px;
+  font-weight: 900;
+  margin-bottom: 12px;
+}
+
+#brandInstagram {
+  font-size: 32px;
+  font-weight: 900;
+  margin-bottom: 35px;
+}
+
+#brandPhone {
+  font-size: 36px;
+  font-weight: 900;
+}
+
+@media (max-width: 600px) {
+  #brandName { font-size: 46px; }
+  #brandEnglish { font-size: 24px; }
+  #brandSubtitle { font-size: 19px; }
+  .brandSectionLabel { font-size: 17px; }
+  #brandInstagram { font-size: 26px; }
+  #brandPhone { font-size: 30px; }
+}
