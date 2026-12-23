@@ -14,24 +14,30 @@
   }
 
   var loader = element('main', 'loader', document.body);
-  var brand = element('header', 'brandHeader', loader);
+  var wrapper = element('div', 'logWrapper', loader);
+
+  var brand = element('header', 'brandHeader', wrapper);
   var brandText = element('div', 'brandText', brand);
   element('div', 'brandName', brandText, 'مستر دسته');
   element('div', 'brandEnglish', brandText, 'MESTER DASTEH');
   element('div', 'brandSubtitle', brandText, 'دنیای ابزارها و خدمات گیمینگ');
+
   var instagramLabel = element('div', '', brandText, 'INSTAGRAM');
   instagramLabel.className = 'brandSectionLabel';
+
   var instagram = element('a', 'brandInstagram', brandText, '@MESTER_DASTEH');
   instagram.href = 'https://www.instagram.com/MESTER_DASTEH/';
   instagram.target = '_blank';
   instagram.rel = 'noopener noreferrer';
+
   var contactLabel = element('div', '', brandText, 'ارتباط با ما');
   contactLabel.className = 'brandSectionLabel';
+
   element('div', 'brandPhone', brandText, '09157604158');
   element('div', 'brandCredit', brandText, 'طراحی و توسعه: کیارش مسلم');
   element('div', 'brandDesignerPhone', brandText, '09154744644');
   element('div', 'brandVersion', brandText, 'نسخه 1.2.1');
-  var wrapper = element('div', 'logWrapper', loader);
+
   wrapper.appendChild(output);
   var progress = element('div', 'progressContainer', loader);
   progress.setAttribute('role', 'progressbar');

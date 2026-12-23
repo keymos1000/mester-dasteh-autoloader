@@ -129,7 +129,6 @@ def main():
     # 5. Copy frontend appearance
     shutil.copy2(os.path.join(repo_root, "frontend", "autoloader", "style.css"), os.path.join(output_dir, "style.css"))
     shutil.copy2(os.path.join(repo_root, "frontend", "autoloader", "app.js"), os.path.join(output_dir, "app.js"))
-    shutil.copy2(os.path.join(repo_root, "frontend", "autoloader", "mester_dasteh_small.jpg"), os.path.join(output_dir, "mester_dasteh_small.jpg"))
 
     # 6. Generate index.html from template
     template_path = os.path.join(repo_root, "frontend", "autoloader", "index.html")

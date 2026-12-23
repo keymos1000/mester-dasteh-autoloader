@@ -424,21 +424,32 @@ html, body {
   background: transparent !important;
 }
 
-/* Mester Dasteh - text brand card */
+/* Mester Dasteh - brand content inside main panel */
+#logWrapper {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  direction: rtl;
+  text-align: center;
+  padding: 18px 14px;
+  overflow: hidden !important;
+}
+
 #brandHeader {
   box-sizing: border-box;
-  width: 82%;
+  width: 100%;
   max-width: 520px;
-  margin: 12px auto 14px;
-  padding: 18px 20px;
+  margin: 0 auto;
+  padding: 0;
   display: flex;
   justify-content: center;
   align-items: center;
-  background: linear-gradient(145deg, #191919, #090909);
-  border: 1px solid #e50914;
-  border-top: 3px solid #e50914;
-  border-radius: 14px;
-  box-shadow: 0 0 22px rgba(229, 9, 20, .13);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
   text-align: center;
 }
 
@@ -506,6 +517,24 @@ html, body {
   font-size: 11px;
   font-weight: 800;
   margin-top: 5px;
+}
+
+@media (max-width: 600px) {
+  #logWrapper {
+    padding: 14px 10px;
+  }
+
+  #brandName {
+    font-size: 25px;
+  }
+
+  #brandEnglish {
+    font-size: 14px;
+  }
+
+  #brandSubtitle {
+    font-size: 11px;
+  }
 }
 
 @media (max-width: 600px) {
