@@ -634,3 +634,132 @@ html, body {
   #brandInstagram { font-size: 26px; }
   #brandPhone { font-size: 30px; }
 }
+
+/* KHUNE BAZI - Final brand layout */
+#logWrapper {
+  justify-content: center !important;
+  align-items: center !important;
+  padding: 24px 18px !important;
+}
+
+#brandHeader {
+  width: 100% !important;
+  max-width: 700px !important;
+  margin: 0 auto !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+
+#brandText {
+  width: 100%;
+  align-items: center;
+  gap: 9px;
+}
+
+#brandName {
+  font-size: 46px !important;
+  font-weight: 900;
+  margin: 0 0 2px !important;
+  color: #fff;
+}
+
+#brandEnglish {
+  font-size: 23px !important;
+  font-weight: 900;
+  letter-spacing: 5px;
+  color: #e50914;
+  direction: ltr;
+}
+
+#brandSubtitle {
+  font-size: 17px !important;
+  margin: 4px 0 12px !important;
+  color: #bbb;
+}
+
+.brandSectionLabel {
+  font-size: 13px !important;
+  font-weight: 800;
+  color: #999;
+  margin-top: 5px;
+  margin-bottom: 0;
+}
+
+#brandInstagram,
+#brandWebsite {
+  color: #ff2632;
+  font-size: 21px;
+  font-weight: 900;
+  text-decoration: none;
+  direction: ltr;
+}
+
+#brandPhone {
+  color: #fff;
+  font-size: 26px !important;
+  font-weight: 900;
+  direction: ltr;
+}
+
+#brandServices {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+}
+
+.serviceLine {
+  color: #eee;
+  font-size: 17px;
+  font-weight: 700;
+  text-align: center;
+  direction: rtl;
+}
+
+@media (max-width: 600px) {
+  #logWrapper {
+    padding: 16px 10px !important;
+  }
+
+  #brandText {
+    gap: 7px;
+  }
+
+  #brandName {
+    font-size: 34px !important;
+  }
+
+  #brandEnglish {
+    font-size: 18px !important;
+    letter-spacing: 3px;
+  }
+
+  #brandSubtitle {
+    font-size: 13px !important;
+    margin-bottom: 8px !important;
+  }
+
+  .brandSectionLabel {
+    font-size: 11px !important;
+  }
+
+  #brandInstagram,
+  #brandWebsite {
+    font-size: 17px;
+  }
+
+  #brandPhone {
+    font-size: 21px !important;
+  }
+
+  #brandServices {
+    gap: 7px;
+    margin-top: 8px;
+  }
+
+  .serviceLine {
+    font-size: 13px;
+  }
+}

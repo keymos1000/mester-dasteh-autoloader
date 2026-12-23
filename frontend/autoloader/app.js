@@ -18,22 +18,36 @@
 
   var brand = element('header', 'brandHeader', wrapper);
   var brandText = element('div', 'brandText', brand);
-  element('div', 'brandName', brandText, 'مستر دسته');
-  element('div', 'brandEnglish', brandText, 'MESTER DASTEH');
+
+  element('div', 'brandName', brandText, 'خونه ی بازی');
+  element('div', 'brandEnglish', brandText, 'KHUNE BAZI');
   element('div', 'brandSubtitle', brandText, 'دنیای ابزارها و خدمات گیمینگ');
 
   var instagramLabel = element('div', '', brandText, 'INSTAGRAM');
   instagramLabel.className = 'brandSectionLabel';
 
-  var instagram = element('a', 'brandInstagram', brandText, '@MESTER_DASTEH');
-  instagram.href = 'https://www.instagram.com/MESTER_DASTEH/';
+  var instagram = element('a', 'brandInstagram', brandText, '@khune_bazi');
+  instagram.href = 'https://www.instagram.com/khune_bazi/';
   instagram.target = '_blank';
   instagram.rel = 'noopener noreferrer';
+
+  var websiteLabel = element('div', '', brandText, 'WEBSITE');
+  websiteLabel.className = 'brandSectionLabel';
+
+  var website = element('a', 'brandWebsite', brandText, 'www.khune-bazi.ir');
+  website.href = 'https://www.khune-bazi.ir';
+  website.target = '_blank';
+  website.rel = 'noopener noreferrer';
 
   var contactLabel = element('div', '', brandText, 'ارتباط با ما');
   contactLabel.className = 'brandSectionLabel';
 
-  element('div', 'brandPhone', brandText, '09157604158');
+  element('div', 'brandPhone', brandText, '09154744644');
+
+  var services = element('div', 'brandServices', brandText);
+  element('div', 'serviceLine', services, 'تعمیر دسته  |  تعمیر کنسول');
+  element('div', 'serviceLine', services, 'نصب هارد اضافه  |  نصب بازی');
+  element('div', 'serviceLine', services, 'کپی خور PS4 و PS5');
 
   wrapper.appendChild(output);
   var progress = element('div', 'progressContainer', loader);
@@ -44,10 +58,10 @@
   var label = element('div', 'progressLabel', progress);
   var config = window.WKAL_PAGE || {};
   var displayVersion = '1.2.1';
-  document.title = 'مستر دسته | نسخه ' + displayVersion;
+  document.title = 'خونه ی بازی | نسخه ' + displayVersion;
   var footer = element('div', 'footer', document.body);
-  element('div', 'buildInfo', footer, 'مستر دسته | نسخه ' + displayVersion);
-  element('div', 'sourceInfo', footer, 'ساخت و توسعه: مستر دسته');
+  element('div', 'buildInfo', footer, 'خونه ی بازی | نسخه ' + displayVersion);
+  element('div', 'sourceInfo', footer, 'ساخت و توسعه: خونه ی بازی');
   element('div', 'sourceInfo', footer, 'طراحی و ساخت توسط کیارش مسلم (09154744644)');
 
   var percent = 0;
