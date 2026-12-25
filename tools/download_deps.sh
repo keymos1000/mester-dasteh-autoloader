@@ -50,23 +50,21 @@ if os.path.isfile(dest) and os.path.isfile(sidecar):
     print("Existing asset does not match the pinned release - re-checking...")
 
 def fetch(url, attempts=5):
-    """Fetch a URL, tolerating GitHub's flaky release CDN.
-
-    Two things break urllib against github.com release downloads:
-      - http.client adds `Accept-Encoding: identity` when unset, and the asset
-        CDN (release-assets.githubusercontent.com) deterministically drops those
-        connections. We send `gzip` and decompress by hand.
-      - The CDN also intermittently closes connections before responding, so we
-        retry with a short backoff.
-    """
+    """Fetch GitHub API and release assets with retries."""
     import gzip
 
     last = None
     for i in range(attempts):
-        req = urllib.request.Request(url, headers={
+        headers = {
             "User-Agent": "ps5-webkit-autoloader-build",
             "Accept-Encoding": "gzip",
-        })
+        }
+        token = os.environ.get("GITHUB_TOKEN")
+        if token and url.startswith("https://api.github.com/"):
+            headers["Authorization"] = f"Bearer {token}"
+            headers["X-GitHub-Api-Version"] = "2022-11-28"
+
+        req = urllib.request.Request(url, headers=headers)
         try:
             with urllib.request.urlopen(req, timeout=60) as resp:
                 data = resp.read()
